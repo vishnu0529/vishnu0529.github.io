@@ -1,843 +1,380 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vishnu Kanth :: AI Engineer</title>
-<meta name="description" content="AI Engineer specialising in LLM systems, RAG pipelines, and agentic AI. MSc AI & Robotics, University of Hertfordshire. Ex-Deloitte. Open to roles from Oct 2026."/>
-<meta property="og:title" content="Vishnu Kanth :: AI Engineer"/>
-<meta property="og:description" content="Building production-grade LLM systems, RAG pipelines, and agentic AI. 4 live projects. Ex-Deloitte."/>
-<meta property="og:url" content="https://vishnu0529.github.io"/>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<title>Vishnu Kanth Suryanarayan | AI Engineer</title>
+<meta name="description" content="AI engineer building LLM agents and RAG systems that cite their sources, refuse when unsure and are measured before anyone trusts them. Ex-Deloitte Digital. London.">
+<meta property="og:title" content="Vishnu Kanth Suryanarayan | AI Engineer">
+<meta property="og:description" content="Two-agent RAG assistant: 50/50 on a 50-item golden set, 12/12 trap questions refused, RAGAS faithfulness 1.00. Built, tested, staging.">
+<meta property="og:url" content="https://vishnu0529.github.io">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2314332f'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>VK</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root {
---void: #050507;
---panel: #0a0e14;
---panel2: #0f151f;
---border: rgba(0,240,255,0.16);
---border-hot: rgba(255,46,154,0.25);
---cyan: #00f0ff;
---magenta: #ff2e9a;
---purple: #a855f7;
---green: #39ff88;
---amber: #ffb02e;
---text: #e6f6ff;
---muted: #6e7f96;
---cyan-soft: rgba(0,240,255,0.08);
---magenta-soft: rgba(255,46,154,0.08);
---purple-soft: rgba(168,85,247,0.08);
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#15181c; --ink-2:#3d434b; --muted:#6a717a;
+  --line:#e6e3dc; --accent:#14615a; --accent-soft:#e7f1ef; --warn:#8a5a00; --warn-soft:#fbf3e2;
+  --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --max:1080px;
 }
-
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-background:var(--void);color:var(--text);font-family:'Inter',sans-serif;font-size:16px;line-height:1.7;
-position:relative;overflow-x:hidden;
-}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
 
-::selection{background:var(--cyan);color:#000}
+/* nav */
+header{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--muted);font-weight:500}
+.nav ul{display:flex;gap:26px;list-style:none}
+.nav ul a{color:var(--ink-2);text-decoration:none;font-size:15px}
+.nav ul a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--accent);transition:background .15s,color .15s}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:#0f4d47}
+.btn.ghost{color:var(--accent);background:transparent}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.sm{padding:8px 14px;font-size:14px}
 
-/* ── AMBIENT BACKGROUND ── */
-.bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.bg-grid{
-position:absolute;inset:-2px;
-background-image:
-linear-gradient(rgba(0,240,255,0.055) 1px,transparent 1px),
-linear-gradient(90deg,rgba(0,240,255,0.055) 1px,transparent 1px);
-background-size:44px 44px;
-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 40%,transparent 100%);
-}
-.bg-glow{position:absolute;border-radius:50%;filter:blur(120px);opacity:.35}
-.bg-glow.c1{width:520px;height:520px;background:var(--cyan);top:-180px;left:-120px}
-.bg-glow.c2{width:560px;height:560px;background:var(--magenta);top:20%;right:-200px}
-.bg-glow.c3{width:480px;height:480px;background:var(--purple);bottom:-160px;left:30%}
-.scanlines{
-position:absolute;inset:0;
-background:repeating-linear-gradient(0deg,rgba(255,255,255,0.018) 0px,rgba(255,255,255,0.018) 1px,transparent 1px,transparent 3px);
-mix-blend-mode:overlay;
-}
-.noise{position:absolute;inset:0;opacity:.35;
-background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
-}
+/* hero */
+.hero{padding-top:88px;padding-bottom:56px}
+.kicker{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.04em;margin-bottom:18px}
+h1{font-size:clamp(36px,5.4vw,58px);line-height:1.08;letter-spacing:-.025em;font-weight:700;max-width:16ch}
+.lede{margin-top:22px;font-size:20px;color:var(--ink-2);max-width:60ch}
+.facts{margin-top:18px;color:var(--muted);font-size:15px}
+.cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
 
-body > *:not(.bg-fx){position:relative;z-index:1}
+/* proof strip */
+.proof{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.proof>div{padding:22px 22px 20px;border-right:1px solid var(--line)}
+.proof>div:last-child{border-right:0}
+.num{font-family:var(--mono);font-size:30px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.lbl{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.45}
+.src{margin-top:10px;font-size:13px;color:var(--muted)}
+.src a{color:var(--muted)}
 
-/* ── NAV ── */
-nav{
-position:sticky;top:0;z-index:100;
-padding:18px 56px;
-display:flex;align-items:center;justify-content:space-between;
-background:rgba(5,5,7,.78);backdrop-filter:blur(14px);
-border-bottom:1px solid var(--border);
-}
-.nav-logo{font-family:'Orbitron',sans-serif;font-weight:800;font-size:20px;color:var(--text);text-decoration:none;letter-spacing:.04em}
-.nav-logo span{color:var(--cyan);text-shadow:0 0 12px rgba(0,240,255,.7)}
-.nav-links{display:flex;gap:34px;list-style:none}
-.nav-links a{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:color .2s,text-shadow .2s;position:relative}
-.nav-links a::before{content:'>';margin-right:5px;color:var(--cyan);opacity:0;transition:opacity .2s}
-.nav-links a:hover{color:var(--cyan);text-shadow:0 0 10px rgba(0,240,255,.6)}
-.nav-links a:hover::before{opacity:1}
-.nav-right{display:flex;gap:14px;align-items:center}
-.nav-cv{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:.05em;transition:color .2s}
-.nav-cv:hover{color:var(--magenta)}
-.nav-cta{
-background:transparent;border:1px solid var(--cyan);color:var(--cyan);padding:9px 22px;
-font-size:12px;font-family:'JetBrains Mono',monospace;letter-spacing:.06em;cursor:pointer;
-transition:all .25s;text-decoration:none;position:relative;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
-}
-.nav-cta:hover{background:var(--cyan);color:#000;box-shadow:0 0 24px rgba(0,240,255,.5)}
+/* sections */
+section{padding:72px 0;border-top:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:12.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.02em;line-height:1.15;margin-bottom:14px}
+.intro{color:var(--ink-2);max-width:66ch;margin-bottom:36px}
 
-.nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:.4rem}
-.nav-hamburger span{display:block;width:20px;height:1.5px;background:var(--cyan);border-radius:1px;transition:all .3s}
-.nav-hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
-.nav-hamburger.open span:nth-child(2){opacity:0}
-.nav-hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
-.mobile-nav{display:none;position:fixed;inset:0;background:rgba(5,5,7,.98);z-index:150;flex-direction:column;align-items:center;justify-content:center;gap:2.4rem}
-.mobile-nav.open{display:flex}
-.mobile-nav a{font-family:'Orbitron',sans-serif;font-size:1.7rem;font-weight:700;color:var(--text);text-decoration:none}
-.mobile-nav a:hover{color:var(--cyan)}
+/* case study */
+.case{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:36px}
+.case h3{font-size:24px;letter-spacing:-.015em}
+.meta{font-size:14px;color:var(--muted);margin:6px 0 24px}
+.xyz{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.xyz .cell{border-top:3px solid var(--accent);padding-top:14px}
+.xyz .cell h4{font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+.xyz .cell p, .xyz li{font-size:15.5px;color:var(--ink-2)}
+.xyz ul{padding-left:18px}
+.xyz li{margin-bottom:6px}
+.std{margin-top:28px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.std table{width:100%;border-collapse:collapse;font-size:14.5px}
+.std th,.std td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.std th{background:#f4f2ec;font-weight:600;color:var(--ink-2);font-size:13px}
+.std tr:last-child td{border-bottom:0}
+.std td:first-child{font-family:var(--mono);font-weight:600;white-space:nowrap}
+.honest{margin-top:22px;background:var(--warn-soft);border-left:3px solid var(--warn);padding:14px 16px;border-radius:6px;font-size:15px;color:#4a3a14}
+.links{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
 
-/* ── HERO ── */
-.hero{min-height:92vh;display:flex;align-items:center;padding:80px 56px}
-.hero-inner{max-width:1100px;margin:0 auto;width:100%}
+/* project grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column}
+.card h3{font-size:19px;letter-spacing:-.01em}
+.card .meta{margin:4px 0 16px}
+.row{display:grid;grid-template-columns:26px 1fr;gap:10px;margin-bottom:10px;font-size:15px;color:var(--ink-2)}
+.row b{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.04em;padding-top:3px}
+.tags{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12.5px;color:var(--ink-2);background:#f2f0ea;border-radius:5px;padding:3px 8px}
+.card .links{margin-top:14px}
+.status{display:inline-block;font-family:var(--mono);font-size:11.5px;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+.other{margin-top:26px;font-size:15px;color:var(--muted)}
 
-.status-dot{display:inline-flex;align-items:center;gap:9px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--green);margin-bottom:22px;padding:6px 14px;border:1px solid rgba(57,255,136,.3);background:rgba(57,255,136,.06);letter-spacing:.05em}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 1.8s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+/* method */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--mono);color:var(--accent);font-weight:600;font-size:14px}
+.step h4{margin:8px 0 6px;font-size:16.5px}
+.step p{font-size:15px;color:var(--ink-2)}
+.dont{margin-top:26px;font-size:15px;color:var(--ink-2)}
+.dont b{color:var(--ink)}
 
-.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:12px}
-.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--cyan);box-shadow:0 0 6px var(--cyan)}
+/* experience */
+.job{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:22px 0;border-bottom:1px solid var(--line)}
+.job:last-child{border-bottom:0}
+.when{font-family:var(--mono);font-size:13.5px;color:var(--muted);padding-top:3px}
+.job h3{font-size:18px}
+.job .org{color:var(--muted);font-size:15px;margin-bottom:8px}
+.job ul{padding-left:18px;color:var(--ink-2);font-size:15.5px}
+.job li{margin-bottom:5px}
 
-.hero h1{
-font-family:'Orbitron',sans-serif;font-weight:800;font-size:clamp(38px,6.2vw,74px);line-height:1.08;letter-spacing:-.01em;margin-bottom:28px;
-color:var(--text);
-}
-.hero h1 .line2{
-display:block;
-background:linear-gradient(90deg,var(--cyan),var(--magenta) 60%,var(--purple));
--webkit-background-clip:text;background-clip:text;color:transparent;
-filter:drop-shadow(0 0 18px rgba(0,240,255,.25));
-position:relative;
-}
-.hero h1 .line2::after{
-content:attr(data-text);position:absolute;left:0;top:0;
-color:var(--magenta);opacity:0;mix-blend-mode:screen;
-animation:glitch 5s infinite;
-}
-@keyframes glitch{
-0%,92%,100%{opacity:0;transform:translate(0,0)}
-93%{opacity:.7;transform:translate(-3px,1px)}
-94%{opacity:.5;transform:translate(3px,-1px)}
-95%{opacity:.7;transform:translate(-2px,0)}
-96%{opacity:0}
-}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 40px}
+.skills div{font-size:15.5px;color:var(--ink-2);padding:12px 0;border-bottom:1px solid var(--line)}
+.skills b{display:block;color:var(--ink);font-size:14px;margin-bottom:3px}
 
-.hero-desc{font-size:17px;color:var(--muted);max-width:560px;line-height:1.85;margin-bottom:40px}
-.hero-desc strong{color:var(--text);font-weight:600}
-.hero-desc .hl{color:var(--cyan)}
+.edu li{margin:0 0 6px 18px;color:var(--ink-2);font-size:15.5px}
 
-.hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:44px}
-.btn-primary{
-background:var(--cyan);color:#000;padding:14px 30px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:.05em;text-decoration:none;
-transition:all .25s;display:inline-flex;align-items:center;gap:8px;
-clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
-}
-.btn-primary:hover{box-shadow:0 0 30px rgba(0,240,255,.55);transform:translateY(-1px)}
-.btn-secondary{
-background:transparent;color:var(--text);padding:13px 28px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.05em;text-decoration:none;
-border:1px solid var(--border-hot);transition:all .25s;
-}
-.btn-secondary:hover{border-color:var(--magenta);color:var(--magenta);box-shadow:0 0 20px rgba(255,46,154,.25)}
-.btn-cv-dl{color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.05em;text-decoration:none;border-bottom:1px dashed var(--border)}
-.btn-cv-dl:hover{color:var(--cyan);border-color:var(--cyan)}
+/* contact */
+.contact{text-align:left}
+.contact p{color:var(--ink-2);max-width:60ch;margin-bottom:24px}
+footer{padding:30px 0 50px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 
-.hero-tags{display:flex;flex-wrap:wrap;gap:8px}
-.htag{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--cyan);letter-spacing:.05em;padding:6px 12px;border:1px solid var(--border);background:rgba(0,240,255,.04)}
-
-/* ── SECTIONS ── */
-section{padding:110px 56px}
-.section-inner{max-width:1100px;margin:0 auto}
-.section-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--magenta);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
-.section-label::before{content:'//'}
-.section-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
-.section-title{font-family:'Orbitron',sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,42px);letter-spacing:.01em;margin-bottom:56px;color:var(--text)}
-
-/* ── TERMINAL PANEL (shared) ── */
-.term{background:var(--panel);border:1px solid var(--border);position:relative}
-.term::before{
-content:'';position:absolute;top:0;left:0;right:0;height:34px;
-background:var(--panel2);border-bottom:1px solid var(--border);
-}
-.term-dots{position:absolute;top:12px;left:16px;display:flex;gap:7px;z-index:2}
-.term-dots span{width:9px;height:9px;border-radius:50%;display:block}
-.term-dots span:nth-child(1){background:#ff5f56}
-.term-dots span:nth-child(2){background:#ffbd2e}
-.term-dots span:nth-child(3){background:#27c93f}
-.term-body{padding:50px 40px 34px}
-
-/* ── ABOUT ── */
-.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:stretch}
-.about-text .term-body p{color:var(--muted);margin-bottom:18px;font-size:15px;line-height:1.85}
-.about-text .term-body p strong{color:var(--cyan);font-weight:600}
-.about-text .term-body p:last-child{margin-bottom:0}
-.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
-.stat-box{background:var(--panel);padding:28px 24px}
-.stat-num{font-family:'Orbitron',sans-serif;font-size:34px;font-weight:800;color:var(--cyan);line-height:1;margin-bottom:8px;text-shadow:0 0 14px rgba(0,240,255,.35)}
-.stat-label{font-size:11.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;letter-spacing:.03em;line-height:1.5;text-transform:uppercase}
-
-/* ── EXPERIENCE ── */
-.exp-item{display:grid;grid-template-columns:180px 1fr;gap:40px;padding:38px 0;border-bottom:1px solid var(--border)}
-.exp-item:first-child{border-top:1px solid var(--border)}
-.exp-date{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);padding-top:4px;line-height:1.7}
-.exp-date::before{content:'[ ';color:var(--cyan)}
-.exp-date::after{content:' ]';color:var(--cyan)}
-.exp-role{font-family:'Orbitron',sans-serif;font-size:19px;font-weight:700;margin-bottom:6px;color:var(--text)}
-.exp-co{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--magenta);letter-spacing:.03em;margin-bottom:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.exp-co .loc{color:var(--muted)}
-.exp-desc{color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:20px}
-.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:9px}
-.exp-bullets li{font-size:13.5px;color:var(--muted);padding-left:22px;position:relative;line-height:1.7;font-family:'JetBrains Mono',monospace}
-.exp-bullets li::before{content:'::';position:absolute;left:0;color:var(--cyan);font-size:12px;top:1px}
-.exp-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
-.tag{font-family:'JetBrains Mono',monospace;font-size:10px;padding:5px 11px;border:1px solid var(--border);color:var(--muted);letter-spacing:.03em}
-
-/* ── PROJECTS ── */
-.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
-.proj-card{background:var(--panel);border:1px solid var(--border);padding:32px 30px;position:relative;transition:border-color .25s,box-shadow .25s}
-.proj-card:hover{border-color:var(--cyan);box-shadow:0 0 30px rgba(0,240,255,.12)}
-.proj-card::before,.proj-card::after{content:'';position:absolute;width:14px;height:14px;border-color:var(--cyan);opacity:.7}
-.proj-card::before{top:-1px;left:-1px;border-top:2px solid var(--cyan);border-left:2px solid var(--cyan)}
-.proj-card::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--magenta);border-right:2px solid var(--magenta)}
-.proj-card.featured{grid-column:1 / -1;display:grid;grid-template-columns:1fr auto;gap:44px;align-items:start;background:var(--panel2)}
-.proj-num{font-family:'Orbitron',sans-serif;font-size:38px;font-weight:800;color:rgba(255,255,255,.07);margin-bottom:14px;line-height:1}
-.proj-card.featured .proj-num{font-size:52px}
-.proj-name{font-family:'Orbitron',sans-serif;font-size:19px;font-weight:700;margin-bottom:8px;color:var(--text)}
-.proj-org{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan);letter-spacing:.04em;margin-bottom:16px}
-.proj-desc{font-size:13.5px;color:var(--muted);line-height:1.8;margin-bottom:20px}
-.proj-metrics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.metric{font-family:'JetBrains Mono',monospace;font-size:10.5px;padding:5px 11px;background:var(--cyan-soft);color:var(--cyan);border:1px solid rgba(0,240,255,.2)}
-.metric.blue{background:var(--purple-soft);color:var(--purple);border-color:rgba(168,85,247,.25)}
-.metric.red{background:rgba(255,176,46,.08);color:var(--amber);border-color:rgba(255,176,46,.25)}
-.proj-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
-.proj-links{display:flex;gap:10px;flex-wrap:wrap}
-.proj-link{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-decoration:none;letter-spacing:.03em;padding:6px 13px;border:1px solid var(--border);transition:all .2s;display:inline-flex;align-items:center;gap:6px}
-.proj-link:hover{color:var(--cyan);border-color:var(--cyan);box-shadow:0 0 14px rgba(0,240,255,.2)}
-.proj-link.live{border-color:rgba(57,255,136,.3);color:var(--green)}
-.proj-link.live:hover{background:rgba(57,255,136,.06);box-shadow:0 0 14px rgba(57,255,136,.2)}
-.proj-link.blue{border-color:rgba(255,46,154,.3);color:var(--magenta)}
-.proj-link.blue:hover{background:rgba(255,46,154,.06);box-shadow:0 0 14px rgba(255,46,154,.2)}
-.proj-status{font-family:'JetBrains Mono',monospace;font-size:10px;padding:4px 10px;margin-bottom:14px;display:inline-flex;align-items:center;gap:6px;letter-spacing:.05em;border:1px solid}
-.proj-status .pdot{width:5px;height:5px;border-radius:50%}
-.s-live{color:var(--green);border-color:rgba(57,255,136,.3);background:rgba(57,255,136,.05)}
-.s-live .pdot{background:var(--green);box-shadow:0 0 6px var(--green);animation:pulse 1.8s infinite}
-.s-wip{color:var(--amber);border-color:rgba(255,176,46,.3);background:rgba(255,176,46,.05)}
-.s-wip .pdot{background:var(--amber)}
-.featured-badge{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--void);letter-spacing:.08em;padding:7px 14px;background:linear-gradient(90deg,var(--cyan),var(--magenta));align-self:flex-start;white-space:nowrap;margin-top:8px;font-weight:700}
-
-/* ── SKILLS ── */
-.skills-layout{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
-.skill-group{background:var(--panel);padding:30px}
-.skill-group-title{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--magenta);letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px}
-.skill-list{display:flex;flex-direction:column;gap:16px}
-.skill-item{display:flex;flex-direction:column;gap:7px}
-.skill-top{display:flex;align-items:center;justify-content:space-between}
-.skill-name{font-size:13px;color:var(--text)}
-.skill-pct{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted)}
-.skill-bar{width:100%;height:3px;background:rgba(255,255,255,.06);overflow:hidden}
-.skill-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--magenta));box-shadow:0 0 8px rgba(0,240,255,.5)}
-.skill-fill.blue{background:linear-gradient(90deg,var(--purple),var(--magenta));box-shadow:0 0 8px rgba(168,85,247,.5)}
-.skill-fill.red{background:linear-gradient(90deg,var(--amber),var(--magenta));box-shadow:0 0 8px rgba(255,176,46,.4)}
-
-/* ── EDUCATION ── */
-.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.edu-card{background:var(--panel);border:1px solid var(--border);padding:32px;position:relative}
-.edu-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--cyan),var(--magenta))}
-.edu-deg{font-family:'Orbitron',sans-serif;font-size:17px;font-weight:700;margin-bottom:8px;line-height:1.35;color:var(--text)}
-.edu-school{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);letter-spacing:.03em;margin-bottom:4px}
-.edu-meta{font-size:12px;color:var(--muted);margin-bottom:16px;font-family:'JetBrains Mono',monospace}
-.edu-mods{font-size:13.5px;color:var(--muted);line-height:1.75}
-
-/* ── CONTACT ── */
-.contact-wrap{background:var(--panel);border:1px solid var(--border);padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0;position:relative;overflow:hidden}
-.contact-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--magenta))}
-.contact-left{padding:60px}
-.contact-left h2{font-family:'Orbitron',sans-serif;font-size:clamp(24px,3vw,36px);font-weight:800;line-height:1.2;margin-bottom:20px;color:var(--text)}
-.contact-left h2 span{background:linear-gradient(90deg,var(--cyan),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
-.contact-left p{color:var(--muted);font-size:15px;line-height:1.85;margin-bottom:26px}
-.avail-box{padding:16px 20px;border:1px solid rgba(57,255,136,.25);background:rgba(57,255,136,.05);margin-bottom:12px}
-.avail-box p{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--green);letter-spacing:.03em;line-height:1.7}
-.cv-box{padding:14px 20px;border:1px dashed var(--border);background:var(--panel2)}
-.cv-box a{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-decoration:none;letter-spacing:.03em;display:flex;align-items:center;gap:8px;transition:color .2s}
-.cv-box a:hover{color:var(--cyan)}
-.contact-links{display:flex;flex-direction:column;background:var(--panel2)}
-.contact-link{display:flex;align-items:center;gap:14px;padding:20px 32px;text-decoration:none;color:var(--text);font-size:13px;border-bottom:1px solid var(--border);transition:all .2s;font-family:'JetBrains Mono',monospace}
-.contact-link:last-child{border-bottom:none}
-.contact-link:hover{color:var(--cyan);background:rgba(0,240,255,.04);padding-left:38px}
-.contact-icon{font-size:15px;width:20px;text-align:center;color:var(--magenta)}
-
-/* ── FOOTER ── */
-footer{padding:32px 56px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-footer p{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
-footer a{color:var(--muted);text-decoration:none;transition:color .2s}
-footer a:hover{color:var(--cyan)}
-
-/* ── ANIMATIONS ── */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
-.reveal.visible{opacity:1;transform:none}
-.r-d1{transition-delay:.1s}
-.r-d2{transition-delay:.2s}
-.r-d3{transition-delay:.3s}
-
-/* ── RESPONSIVE ── */
-@media(max-width:900px){
-nav{padding:16px 24px}
-.nav-links{display:none}
-section{padding:70px 24px}
-.hero{padding:100px 24px 60px}
-.about-grid,.edu-grid{grid-template-columns:1fr;gap:24px}
-.exp-item{grid-template-columns:1fr;gap:8px}
-.skills-layout{grid-template-columns:1fr}
-.contact-wrap{grid-template-columns:1fr}
-.contact-left{padding:36px 24px}
-.proj-card.featured{grid-template-columns:1fr}
-.featured-badge{display:none}
-}
-@media(max-width:640px){
-.nav-hamburger{display:flex}
-.nav-right .nav-cv{display:none}
-footer{flex-direction:column;gap:8px;text-align:center}
+@media (max-width:860px){
+  .nav ul{display:none}
+  .brand span{display:none}
+  .btn.sm{white-space:nowrap}
+  .proof{grid-template-columns:repeat(2,1fr)}
+  .proof>div:nth-child(2){border-right:0}
+  .proof>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .xyz,.grid,.steps,.skills{grid-template-columns:1fr}
+  .job{grid-template-columns:1fr;gap:6px}
+  .case{padding:24px}
+  .std td:first-child{white-space:normal}
 }
 </style>
 </head>
 <body>
 
-<div class="bg-fx">
-<div class="bg-glow c1"></div>
-<div class="bg-glow c2"></div>
-<div class="bg-glow c3"></div>
-<div class="bg-grid"></div>
-<div class="noise"></div>
-<div class="scanlines"></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">Vishnu Kanth Suryanarayan <span>· AI Engineer</span></a>
+    <ul>
+      <li><a href="#work">Featured work</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#method">How I work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn ghost sm" href="Vishnu_Suryanarayan_AI_Engineer_CV.pdf" download>Download CV</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero">
+  <p class="kicker">AI ENGINEER · AGENTIC AI, RAG AND LLM EVALUATION</p>
+  <h1>I build AI agents that refuse instead of guess.</h1>
+  <p class="lede">And I measure them before anyone has to trust them. Ex-Deloitte Digital Senior Consultant, now building LLM agents and RAG systems in Python with evaluation, human approval and tracing built in from the first commit.</p>
+  <p class="facts">London · MSc Artificial Intelligence and Robotics, University of Hertfordshire · Graduate route visa applied for, no sponsorship needed</p>
+  <div class="cta">
+    <a class="btn primary" href="mailto:vishnuks0529@gmail.com?subject=AI%20Engineer%20role">Email me</a>
+    <a class="btn ghost" href="#work">See the evidence</a>
+  </div>
+
+  <div class="proof" aria-label="Measured results">
+    <div><div class="num">50/50</div><div class="lbl">golden-set questions passed on the latest live run</div></div>
+    <div><div class="num">12/12</div><div class="lbl">trap questions correctly refused (no invented answers)</div></div>
+    <div><div class="num">1.00</div><div class="lbl">RAGAS faithfulness: every claim backed by a retrieved source</div></div>
+    <div><div class="num">109</div><div class="lbl">automated tests, CI green</div></div>
+  </div>
+  <p class="src">Source: <a href="https://github.com/vishnu0529/enterprise-rag-assistant/blob/main/docs/EVALUATION.md">docs/EVALUATION.md</a>, live run 5 Oct 2026, commit 745c7ed. Five live runs scored 92 to 100%; the variance is disclosed there.</p>
 </div>
 
-<nav>
-<a href="#" class="nav-logo">VK<span>_</span>AI</a>
-<ul class="nav-links">
-<li><a href="#about">About</a></li>
-<li><a href="#experience">Experience</a></li>
-<li><a href="#projects">Projects</a></li>
-<li><a href="#skills">Skills</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-<div class="nav-right">
-<a href="Vishnu_Kanth_AI_Engineer_CV.docx" download class="nav-cv">↓ CV</a>
-<a href="mailto:vishnuks0529@gmail.com" class="nav-cta">Hire Me →</a>
-<button class="nav-hamburger" id="hamburger" aria-label="Menu">
-<span></span><span></span><span></span>
-</button>
-</div>
-</nav>
+<section id="work">
+  <div class="wrap">
+    <p class="eyebrow">Featured work</p>
+    <h2>Proposal Response Assistant</h2>
+    <p class="intro">Bid teams at professional-services firms answer the same tender questions again and again, and a generic chatbot will happily write a confident answer that is wrong. This assistant drafts answers only from a firm's own approved documents, cites every claim, and hands the question to a person when it cannot.</p>
 
-<nav class="mobile-nav" id="mobile-nav">
-<a href="#about" onclick="closeMobileNav()">About</a>
-<a href="#experience" onclick="closeMobileNav()">Experience</a>
-<a href="#projects" onclick="closeMobileNav()">Projects</a>
-<a href="#skills" onclick="closeMobileNav()">Skills</a>
-<a href="#contact" onclick="closeMobileNav()">Contact</a>
-<a href="Vishnu_Kanth_AI_Engineer_CV.docx" download style="color:var(--cyan);font-size:1.2rem">↓ Download CV</a>
-</nav>
+    <div class="case">
+      <h3>Two-agent LangGraph RAG for bid teams</h3>
+      <p class="meta">2026 · Python, LangGraph, Qdrant, FastAPI, PostgreSQL, Docker, GitHub Actions, OpenTelemetry · Built, tested, staging</p>
 
-<!-- HERO -->
-<section class="hero">
-<div class="hero-inner">
-<div class="status-dot"><span class="dot"></span> SYSTEM STATUS: OPEN TO AI ENGINEER ROLES // LONDON &amp; REMOTE</div>
-<div class="hero-eyebrow">MSc AI &amp; Robotics :: University of Hertfordshire :: Ex-Deloitte</div>
-<h1>
-Vishnu Kanth
-<span class="line2" data-text="SURYANARAYAN.exe">SURYANARAYAN.exe</span>
-</h1>
-<p class="hero-desc">
-Building <strong>production-grade LLM systems</strong>, RAG pipelines, and agentic AI.
-<span class="hl">5 live projects</span> deployed on Render and Streamlit Community Cloud right now.
-Available <strong>full-time from October 2026</strong> on a UK Graduate Visa.
-</p>
-<div class="hero-actions">
-<a href="#projects" class="btn-primary">&gt; VIEW_PROJECTS</a>
-<a href="mailto:vishnuks0529@gmail.com" class="btn-secondary">INITIATE_CONTACT</a>
-<a href="Vishnu_Kanth_AI_Engineer_CV.docx" download class="btn-cv-dl">↓ Download CV</a>
-</div>
-<div class="hero-tags">
-<span class="htag">#LLM_SYSTEMS</span>
-<span class="htag">#RAG_PIPELINES</span>
-<span class="htag">#AGENTIC_AI</span>
-<span class="htag">#LANGGRAPH</span>
-<span class="htag">#FASTAPI</span>
-<span class="htag">#EX_DELOITTE</span>
-</div>
-</div>
+      <div class="xyz">
+        <div class="cell">
+          <h4>X · Outcome</h4>
+          <p>An assistant that says "I don't know" instead of inventing an answer, holds anything with a price on it for human sign-off, and can be traced back to the exact code that produced each answer.</p>
+        </div>
+        <div class="cell">
+          <h4>Y · Measured by</h4>
+          <ul>
+            <li>50/50 on a 50-item golden set (38 answerable + 12 refusal traps)</li>
+            <li>12/12 traps refused; 92 to 100% across five live runs</li>
+            <li>Faithfulness 1.00, answer relevancy 0.88</li>
+            <li>p95 latency 23.9s, about $0.00015 per task</li>
+          </ul>
+        </div>
+        <div class="cell">
+          <h4>Z · By deciding to</h4>
+          <ul>
+            <li>Write the 50 test questions, including the traps, before tuning the agent</li>
+            <li>Split the work: a Retrieval Strategist plans the search, a Drafting Agent writes only from what was found</li>
+            <li>Require a citation per claim; retry once, then escalate to a person</li>
+            <li>Pause priced answers with a LangGraph interrupt() gate</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="std">
+        <table>
+          <tr><th>My number</th><th>Public standard it is measured against</th><th>Why it matters to a buyer</th></tr>
+          <tr><td>Faithfulness 1.00, relevancy 0.88</td><td>RAGAS metric definitions (open source, widely used for RAG evaluation)</td><td>Answers stay inside the firm's own documents</td></tr>
+          <tr><td>12/12 traps refused</td><td>OWASP Top 10 for LLM Applications 2025: LLM09 Misinformation</td><td>The failure that embarrasses a firm in a tender is tested for directly</td></tr>
+          <tr><td>Priced answers held for approval</td><td>OWASP LLM06 Excessive Agency; EU AI Act Art. 14 human oversight</td><td>A person signs off anything commercial</td></tr>
+          <tr><td>p95 23.9s, ~$0.00015/task</td><td>p95 latency (standard SRE percentile); provider's published token prices</td><td>Fast and cheap enough for daily use, and known before rollout</td></tr>
+          <tr><td>Kill-and-resume across 2 processes</td><td>Durable checkpointing (LangGraph PostgresSaver)</td><td>A crash mid-answer does not lose the work</td></tr>
+        </table>
+      </div>
+
+      <p class="honest"><b>What this is and isn't:</b> built, tested and running in staging, not yet used by a real bid team. CI checks the committed golden-set result on every change; the live model run is triggered by hand. Also rebuilt in TypeScript (LangGraph.js) with the same checkpointing and approval gate.</p>
+
+      <div class="links">
+        <a class="btn ghost sm" href="https://github.com/vishnu0529/enterprise-rag-assistant">Code (Python)</a>
+        <a class="btn ghost sm" href="https://github.com/vishnu0529/rfp-agent-ts">Code (TypeScript)</a>
+        <a class="btn ghost sm" href="https://github.com/vishnu0529/enterprise-rag-assistant/blob/main/docs/EVALUATION.md">Evaluation report</a>
+        <a class="btn ghost sm" href="https://github.com/vishnu0529/enterprise-rag-assistant/blob/main/sample_docs/video_demo/p2g_walkthrough_FINAL.mp4">Walkthrough video</a>
+        <a class="btn ghost sm" href="https://enterprise-rag-assistant-bpoiuckv3cxhsbkuauy8ve.streamlit.app/">Demo (may take 30s to wake)</a>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- ABOUT -->
-<section id="about">
-<div class="section-inner">
-<p class="section-label reveal">whoami</p>
-<h2 class="section-title reveal">Building AI that ships to production.</h2>
-<div class="about-grid reveal">
-<div class="about-text term">
-<div class="term-dots"><span></span><span></span><span></span></div>
-<div class="term-body">
-<p>I'm completing an <strong>MSc in Artificial Intelligence &amp; Robotics</strong> at the University of Hertfordshire (graduating September 2026). Before that, 7 years in engineering: independent IT consulting (2018-2021), Front-End Engineer at PinkLemonade, then most recently <strong>Senior Consultant at Deloitte Digital</strong>, delivering enterprise platforms for global clients.</p>
-<p>My focus is taking LLM research out of notebooks and into <strong>working production systems</strong>. Every project I build gets deployed with CI/CD, a real API, and a live URL you can hit right now.</p>
-<p>Currently working as an <strong>Independent AI Consultant</strong>, building an AI Business Automation Hub (multi-agent LangGraph SaaS for SME workflow automation) alongside these public projects. Available <strong>full-time from October 2026</strong> on a UK Graduate Visa. Based in London. Open to hybrid and remote.</p>
-</div>
-</div>
-<div class="about-stats">
-<div class="stat-box">
-<div class="stat-num">05</div>
-<div class="stat-label">Live AI projects<br>deployed right now</div>
-</div>
-<div class="stat-box">
-<div class="stat-num">03</div>
-<div class="stat-label">Production APIs<br>Render &amp; Streamlit Cloud</div>
-</div>
-<div class="stat-box">
-<div class="stat-num">2.2K+</div>
-<div class="stat-label">Emails analysed<br>by NLP pipeline</div>
-</div>
-<div class="stat-box">
-<div class="stat-num">07yr</div>
-<div class="stat-label">Professional<br>engineering experience</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-<div class="section-inner">
-<p class="section-label reveal">system.log</p>
-<h2 class="section-title reveal">Where I've worked.</h2>
-
-<div class="exp-item reveal">
-<div class="exp-date">Jun 2024<br>Sep 2025</div>
-<div class="exp-content">
-<div class="exp-role">Senior Consultant</div>
-<div class="exp-co">Deloitte Digital <span class="loc">:: Bangalore, India</span></div>
-<p class="exp-desc">Enterprise-scale digital platform delivery for global clients. Python workflow automation, cross-functional team leadership, and AI-assisted development using LLM tooling in compliance-driven environments.</p>
-<ul class="exp-bullets">
-<li>Delivered enterprise web platforms for global clients across multiple industry verticals</li>
-<li>Built Python automation tools to improve workflow and delivery pipeline efficiency</li>
-<li>Led cross-functional teams bridging design and engineering disciplines</li>
-<li>Operated in data governance and compliance environments, directly applicable to AI in regulated industries</li>
-<li>Integrated AI-assisted development (GitHub Copilot, LLM tooling) into team delivery workflows</li>
-</ul>
-<div class="exp-tags">
-<span class="tag">Python</span><span class="tag">Enterprise Platforms</span>
-<span class="tag">LLM Tooling</span><span class="tag">GitHub Copilot</span><span class="tag">Agile</span>
-</div>
-</div>
-</div>
-
-<div class="exp-item reveal r-d1">
-<div class="exp-date">Nov 2021<br>Jul 2023</div>
-<div class="exp-content">
-<div class="exp-role">Front-End Engineer &amp; UI/UX Designer</div>
-<div class="exp-co">PinkLemonade Communications <span class="loc">:: Bangalore, India</span></div>
-<p class="exp-desc">End-to-end interface delivery across 6+ SaaS and e-commerce client projects in agile sprint cycles.</p>
-<ul class="exp-bullets">
-<li>Built responsive interfaces and component libraries for SaaS and e-commerce clients</li>
-<li>Maintained design-to-implementation fidelity across sprint cycles</li>
-<li>Cross-team collaboration with product and backend engineers</li>
-</ul>
-<div class="exp-tags">
-<span class="tag">HTML/CSS/JS</span><span class="tag">UI/UX</span><span class="tag">Agile</span>
-</div>
-</div>
-</div>
-
-<div class="exp-item reveal r-d2">
-<div class="exp-date">Dec 2018<br>Nov 2021</div>
-<div class="exp-content">
-<div class="exp-role">UI/UX Engineer</div>
-<div class="exp-co">Self-Employed <span class="loc">:: Greater Bengaluru, India</span></div>
-<p class="exp-desc">Freelance interface engineering: responsive sites, dashboards, landing pages, and CMS builds for multiple clients.</p>
-<ul class="exp-bullets">
-<li>Delivered responsive interfaces and CMS builds for multiple clients</li>
-<li>SEO, HTML/CSS/JS, Adobe XD wireframing and prototyping</li>
-</ul>
-<div class="exp-tags">
-<span class="tag">HTML/CSS/JS</span><span class="tag">CMS</span><span class="tag">Adobe XD</span><span class="tag">SEO</span>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- PROJECTS -->
 <section id="projects">
-<div class="section-inner">
-<p class="section-label reveal">deployed_builds</p>
-<h2 class="section-title reveal">Things I've built.</h2>
-<div class="projects-grid reveal">
+  <div class="wrap">
+    <p class="eyebrow">Projects</p>
+    <h2>Each one: outcome, evidence, decisions.</h2>
+    <p class="intro">Only work I can show. Numbers come from the repos; where there is no number yet, I say so.</p>
 
-<div class="proj-card featured">
-<div>
-<div class="proj-num">00</div>
-<span class="proj-status s-live"><span class="pdot"></span>LIVE :: RENDER + STREAMLIT</span>
-<div class="proj-name">Enterprise RAG Assistant</div>
-<div class="proj-org">Personal Project :: 2026</div>
-<p class="proj-desc">Two-agent LangGraph system, not a single-pass RAG chain: a Retrieval Strategist plans search queries (including real multi-hop decomposition for comparison questions), a Drafting Agent writes the answer from whatever was retrieved, and a critique node scores faithfulness, sending the Strategist back to re-plan if the draft isn't well-grounded, capped at 2 retries. Cross-session memory recalls relevant past exchanges via a second Qdrant collection, keyed by user_id.</p>
-<div class="proj-metrics">
-<span class="metric">Two-agent LangGraph</span>
-<span class="metric">Corrective retry loop</span>
-<span class="metric blue">Cross-session memory</span>
-<span class="metric blue">30 tests passing</span>
-</div>
-<div class="proj-stack">
-<span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">FastAPI</span>
-<span class="tag">Qdrant</span><span class="tag">Streamlit</span><span class="tag">Docker</span>
-<span class="tag">Gemini API</span>
-</div>
-<div class="proj-links">
-<a href="https://enterprise-rag-assistant-bpoiuckv3cxhsbkuauy8ve.streamlit.app/" target="_blank" class="proj-link live">↗ Live Demo</a>
-<a href="https://enterprise-rag-assistant-53ke.onrender.com/docs" target="_blank" class="proj-link">↗ API Docs</a>
-<a href="https://github.com/vishnu0529/enterprise-rag-assistant" target="_blank" class="proj-link">⌥ GitHub</a>
-<a href="https://github.com/vishnu0529/enterprise-rag-assistant/blob/main/sample_docs/video_demo/p2g_walkthrough_FINAL.mp4" target="_blank" class="proj-link">▶ Walkthrough</a>
-</div>
-</div>
-<div class="featured-badge">FEATURED_BUILD</div>
-</div>
+    <div class="grid">
+      <article class="card">
+        <h3>AI Business Automation Hub <span class="status">staging</span></h3>
+        <p class="meta">2026 · Python, LangGraph, FastAPI, PostgreSQL, pgvector, Redis, Next.js, Railway</p>
+        <div class="row"><b>X</b><span>Multi-agent platform for SME work: a supervisor routes tasks to Sales, Support, Research and Marketing agents, with memory across sessions.</span></div>
+        <div class="row"><b>Y</b><span>307 tests passing; four hardening sprints (security, reliability, scalability, LLM cost) against an independent code review.</span></div>
+        <div class="row"><b>Z</b><span>Found that process-local checkpointing broke across replicas, and moved agent state to Postgres-backed checkpoints keyed per engagement.</span></div>
+        <div class="tags"><span class="tag">Supervisor pattern</span><span class="tag">pgvector memory</span><span class="tag">Railway, Neon, Redis, Clerk</span></div>
+        <p class="links"><span class="tag">Code walkthrough on request</span></p>
+      </article>
 
-<div class="proj-card">
-<div class="proj-num">01</div>
-<span class="proj-status s-live"><span class="pdot"></span>LIVE :: RENDER</span>
-<div class="proj-name">AI Resume Matcher</div>
-<div class="proj-org">Personal Project :: 2026</div>
-<p class="proj-desc">Production-grade 4-step agentic LLM pipeline that analyses a CV against any job description. Steps: skill extraction → gap analysis → tailored content generation → application strategy synthesis. Dual-provider LLM abstraction (Gemini 3.6 Flash + Anthropic Claude), fully automated CI/CD via GitHub Actions. Outputs ATS match scores, personalised summaries, and cover letters.</p>
-<div class="proj-metrics">
-<span class="metric">4-step agentic pipeline</span>
-<span class="metric">Gemini 3.6 Flash + Claude</span>
-<span class="metric blue">PDF parsing</span>
-<span class="metric blue">Schema-validated JSON</span>
-<span class="metric">23 tests passing</span>
-</div>
-<div class="proj-stack">
-<span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Streamlit</span>
-<span class="tag">Pydantic</span><span class="tag">Render</span><span class="tag">GitHub Actions</span>
-<span class="tag">Gemini API</span><span class="tag">Anthropic API</span>
-</div>
-<div class="proj-links">
-<a href="https://ai-resume-matcher-afsgzlmmklspynzeebp9w4.streamlit.app" target="_blank" class="proj-link live">↗ Live Demo</a>
-<a href="https://ai-resume-matcher-xw2i.onrender.com/docs" target="_blank" class="proj-link">↗ API Docs</a>
-<a href="https://github.com/vishnu0529/ai-resume-matcher" target="_blank" class="proj-link">⌥ GitHub</a>
-</div>
-</div>
+      <article class="card">
+        <h3>Phishing Detection under Attack <span class="status">MSc project</span></h3>
+        <p class="meta">2026 · PyTorch, Hugging Face Transformers, DistilBERT, scikit-learn, TextAttack</p>
+        <div class="row"><b>X</b><span>An honest answer to "is the transformer worth it?" for email security.</span></div>
+        <div class="row"><b>Y</b><span>Fine-tuned DistilBERT 99.4% vs 97.9% for the best classical baseline on the public SpamAssassin and Enron corpora; the gain did not hold under TextFooler and PWWS attacks.</span></div>
+        <div class="row"><b>Z</b><span>Pre-registered a practical-significance threshold before training, tested every model adversarially, and reported the transformer as not a clear win.</span></div>
+        <div class="tags"><span class="tag">Adversarial robustness</span><span class="tag">Model evaluation</span></div>
+        <p class="links"><span class="tag">Report on request</span></p>
+      </article>
 
-<div class="proj-card">
-<div class="proj-num">02</div>
-<span class="proj-status s-live"><span class="pdot"></span>LIVE :: STREAMLIT</span>
-<div class="proj-name">AI Job Finder Bot</div>
-<div class="proj-org">Personal Project :: 2026</div>
-<p class="proj-desc">Searches LinkedIn, Reed.co.uk, Remotive, and Arbeitnow simultaneously. A LangGraph agent scores each result, drafts a tailored cover letter, critiques its own draft for genericness and re-writes if needed (capped), and recalls past applications across sessions to avoid repeating itself. Real UK sponsor-register checking, ATS gap analysis, 6 interview questions.</p>
-<div class="proj-metrics">
-<span class="metric">4 job boards</span>
-<span class="metric">Critic-driven rewrite loop</span>
-<span class="metric blue">Cross-session memory</span>
-</div>
-<div class="proj-stack">
-<span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">Streamlit</span><span class="tag">Gemini</span>
-<span class="tag">Reed API</span><span class="tag">SQLite</span><span class="tag">FAISS</span>
-</div>
-<div class="proj-links">
-<a href="https://ai-job-finder-bot-bnqepy7obmunbihrkyxv4f.streamlit.app/" target="_blank" class="proj-link live">↗ Live Demo</a>
-<a href="https://github.com/vishnu0529/ai-job-finder-bot" target="_blank" class="proj-link">⌥ GitHub</a>
-</div>
-</div>
+      <article class="card">
+        <h3>Federated Healthcare AI</h3>
+        <p class="meta">2026 · Python, Flower, scikit-learn</p>
+        <div class="row"><b>X</b><span>Predicts 30-day hospital readmissions without pooling patient records in one place.</span></div>
+        <div class="row"><b>Y</b><span>Three simulated hospital clients trained with FedAvg (the standard federated averaging algorithm); no accuracy figure published yet.</span></div>
+        <div class="row"><b>Z</b><span>Kept the hard cases in: one hospital with single-class labels (non-IID data) and simulated network delay on another.</span></div>
+        <div class="tags"><span class="tag">Privacy-preserving ML</span><span class="tag">FedAvg</span></div>
+        <p class="links"><a class="btn ghost sm" href="https://github.com/vishnu0529/Federated_Project">Code</a></p>
+      </article>
 
-<div class="proj-card">
-<div class="proj-num">03</div>
-<span class="proj-status s-live"><span class="pdot"></span>LIVE :: RENDER</span>
-<div class="proj-name">Sports AI Prediction API</div>
-<div class="proj-org">Personal Project :: 2025-2026</div>
-<p class="proj-desc">Built twice: Python/FastAPI first, then fully rebuilt in C#/ASP.NET Core 10. C# version: clean architecture, JWT auth, Entity Framework Core (Azure-ready), OpenAI integration, 7 passing xUnit tests, GitHub Actions CI/CD.</p>
-<div class="proj-metrics">
-<span class="metric">2 implementations</span>
-<span class="metric">7 xUnit tests</span>
-<span class="metric blue">JWT :: EF Core</span>
-</div>
-<div class="proj-stack">
-<span class="tag">ASP.NET Core 10</span><span class="tag">C#</span>
-<span class="tag">FastAPI</span><span class="tag">Python</span>
-<span class="tag">JWT</span><span class="tag">xUnit</span>
-</div>
-<div class="proj-links">
-<a href="https://sports-ai-api-euyu.onrender.com/docs" target="_blank" class="proj-link live">↗ Docs (Python)</a>
-<a href="https://github.com/vishnu0529/sports-ai-api-csharp" target="_blank" class="proj-link">⌥ GitHub (C#)</a>
-</div>
-</div>
+      <article class="card">
+        <h3>AI Resume Matcher</h3>
+        <p class="meta">2026 · Python, FastAPI, Pydantic, Gemini, Claude</p>
+        <div class="row"><b>X</b><span>Compares a CV with a job description and returns gaps and tailored content as structured data.</span></div>
+        <div class="row"><b>Y</b><span>Strict Pydantic schemas on every LLM output, automated tests and CI/CD; accuracy not yet measured on a labelled set.</span></div>
+        <div class="row"><b>Z</b><span>Four small steps (skills, gaps, content, strategy) instead of one big prompt, behind a provider switch for Gemini and Claude.</span></div>
+        <div class="tags"><span class="tag">Structured outputs</span><span class="tag">Multi-provider</span></div>
+        <p class="links"><a class="btn ghost sm" href="https://github.com/vishnu0529/ai-resume-matcher">Code</a></p>
+      </article>
+    </div>
 
-<div class="proj-card">
-<div class="proj-num">04</div>
-<span class="proj-status s-live"><span class="pdot"></span>COMPLETE</span>
-<div class="proj-name">Employee Sentiment Analysis</div>
-<div class="proj-org">Personal Project :: 2025</div>
-<p class="proj-desc">End-to-end NLP pipeline processing 2,200+ employee emails for sentiment classification and flight-risk detection. BERT + VADER ensemble for domain-adapted inference, scikit-learn feature engineering, executive dashboards with ROC curves and confusion matrices.</p>
-<div class="proj-metrics">
-<span class="metric">2,200+ emails</span>
-<span class="metric">BERT + VADER</span>
-<span class="metric blue">Flight-risk detection</span>
-</div>
-<div class="proj-stack">
-<span class="tag">Python</span><span class="tag">BERT</span><span class="tag">VADER</span>
-<span class="tag">scikit-learn</span><span class="tag">pandas</span><span class="tag">seaborn</span>
-</div>
-<div class="proj-links">
-<a href="https://github.com/vishnu0529/Employee-Sentiment-Analysis" target="_blank" class="proj-link">⌥ GitHub</a>
-</div>
-</div>
-
-<div class="proj-card">
-<div class="proj-num">05</div>
-<span class="proj-status s-wip"><span class="pdot"></span>VIVA COMPLETE :: AWAITING RESULTS</span>
-<div class="proj-name">Phishing Email Detection</div>
-<div class="proj-org">MSc Final Project :: University of Hertfordshire :: 2026</div>
-<p class="proj-desc">Head-to-head comparison: Random Forest, Naive Bayes (TF-IDF, scikit-learn) vs fine-tuned DistilBERT (HuggingFace, PyTorch) on the same dataset (SpamAssassin + Enron corpus), plus adversarial robustness testing (TextFooler, PWWS attacks). DistilBERT scored highest on clean accuracy but didn't clear the pre-registered practical-significance threshold over Random Forest, and wasn't more adversarially robust.</p>
-<div class="proj-metrics">
-<span class="metric">RF vs NB vs DistilBERT</span>
-<span class="metric">Adversarial robustness</span>
-<span class="metric red">Viva presented</span>
-</div>
-<div class="proj-stack">
-<span class="tag">Python</span><span class="tag">DistilBERT</span><span class="tag">HuggingFace</span>
-<span class="tag">PyTorch</span><span class="tag">scikit-learn</span><span class="tag">FastAPI</span>
-</div>
-<div class="proj-links">
-<a href="https://github.com/vishnu0529" target="_blank" class="proj-link">⌥ GitHub</a>
-</div>
-</div>
-
-<div class="proj-card">
-<div class="proj-num">06</div>
-<span class="proj-status s-live"><span class="pdot"></span>COMPLETE</span>
-<div class="proj-name">Federated Healthcare AI</div>
-<div class="proj-org">Personal Project :: 2026</div>
-<p class="proj-desc">Privacy-preserving federated learning pipeline predicting 30-day hospital readmissions across simulated hospital nodes, without centralising patient data. Handles non-IID edge cases (extreme class imbalance across nodes), simulates network latency, and aggregates model weights via FedAvg across training rounds.</p>
-<div class="proj-metrics">
-<span class="metric">FedAvg aggregation</span>
-<span class="metric">Non-IID edge cases</span>
-<span class="metric blue">Zero data centralisation</span>
-</div>
-<div class="proj-stack">
-<span class="tag">Python</span><span class="tag">Flower (flwr)</span><span class="tag">scikit-learn</span>
-<span class="tag">pandas</span><span class="tag">matplotlib</span>
-</div>
-<div class="proj-links">
-<a href="https://github.com/vishnu0529/Federated_Project" target="_blank" class="proj-link">⌥ GitHub</a>
-</div>
-</div>
-
-</div>
-</div>
+    <p class="other">Earlier builds: <a href="https://github.com/vishnu0529/Employee-Sentiment-Analysis">Employee Sentiment Analysis</a> (BERT and VADER over 2,200+ emails) · <a href="https://github.com/vishnu0529/sports-ai-api-csharp">Sports prediction API rebuilt from FastAPI in C# / ASP.NET Core</a> · <a href="https://github.com/vishnu0529/ai-job-finder-bot">LangGraph job-search assistant</a></p>
+  </div>
 </section>
 
-<!-- SKILLS -->
+<section id="method">
+  <div class="wrap">
+    <p class="eyebrow">How I work</p>
+    <h2>Evaluation first, agent second.</h2>
+    <p class="intro">The same four steps on every build, and the order is the point.</p>
+    <div class="steps">
+      <div class="step"><h4>Agree what good looks like</h4><p>With the people who will use it: which questions, which sources, what must never happen.</p></div>
+      <div class="step"><h4>Write the test set</h4><p>Real questions plus trap questions the system must refuse. It becomes a gate in CI.</p></div>
+      <div class="step"><h4>Build the smallest agent that passes</h4><p>Then add agents or tools only when a failing test needs them.</p></div>
+      <div class="step"><h4>Add the guardrails</h4><p>Citations, human approval on risky actions, tracing per step, cost per task, one-command rollback.</p></div>
+    </div>
+    <p class="dont"><b>What I don't claim:</b> nothing here is used by real customers yet. I have read about but not shipped AutoGen or CrewAI, and I have not yet built an MCP server (I use MCP tools daily through Claude Code). When that changes, it will be here with tests.</p>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <p class="eyebrow">Experience</p>
+    <h2>Where the delivery habits come from.</h2>
+    <div class="job">
+      <div class="when">Jun 2024 to Sep 2025</div>
+      <div>
+        <h3>Senior Consultant, Enterprise Digital Engineering</h3>
+        <p class="org">Deloitte Digital · Bangalore</p>
+        <ul>
+          <li>Delivered enterprise digital platforms (CMS and IoT) for global clients end to end, from requirements to AWS staging and deployment, under SLA, data-governance and audit requirements.</li>
+          <li>Built Python data-processing and workflow automations that cut manual work across content pipelines.</li>
+          <li>Led delivery across cross-functional teams of designers and engineers; brought GitHub Copilot and LLM workflows into delivery and code review.</li>
+          <li>Left after 15 months to study a full-time MSc in AI in the UK.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="job">
+      <div class="when">Nov 2021 to Jul 2023</div>
+      <div>
+        <h3>Front-End Engineer / UI-UX Designer</h3>
+        <p class="org">PinkLemonade Communications · Bangalore</p>
+        <ul><li>Built JavaScript interfaces for SaaS and e-commerce products across 6+ client projects, from discovery to QA, working closely with backend engineers.</li></ul>
+      </div>
+    </div>
+    <div class="job">
+      <div class="when">2018 to 2021</div>
+      <div>
+        <h3>Independent Web and UI Consultant</h3>
+        <p class="org">Self-employed · Bangalore</p>
+        <ul><li>Responsive websites, dashboards and CMS builds for small-business clients.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="skills">
-<div class="section-inner">
-<p class="section-label reveal">loaded_modules</p>
-<h2 class="section-title reveal">Tools I work with.</h2>
-<div class="skills-layout">
-
-<div class="skill-group reveal">
-<div class="skill-group-title">LLM Engineering</div>
-<div class="skill-list">
-<div class="skill-item">
-<div class="skill-top"><span class="skill-name">Prompt Engineering</span><span class="skill-pct">90%</span></div>
-<div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
-</div>
-<div class="skill-item">
-<div class="skill-top"><span class="skill-name">LangChain / LangGraph</span><span class="skill-pct">88%</span></div>
-<div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
-</div>
-<div class="skill-item">
-<div class="skill-top"><span class="skill-name">RAG Design</span><span class="skill-pct">85%</span></div>
-<div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
-</div>
-<div class="skill-item">
-<div class="skill-top"><span class="skill-name">Agentic AI / Agents</span><span class="skill-pct">82%</span></div>
-<div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
-</div>
-<div class="skill-item">
-<div class="skill-top"><span class="skill-name">FAISS / Qdrant</span><span class="skill-pct">80%</span></div>
-<div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
-</div>
-<div class="skill-item">
-<div class="skill-top"><span class="skill-name">Corrective / Self-RAG Patterns</span><span class="skill-pct">80%</span></div>
-<div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
-</div>
-</div>
-</div>
-
-<div class="skill-group reveal r-d1">
-<div class="skill-group-title">AI / ML &amp; NLP</div>
-<div class="skill-list">
-<div class="skill-item">
-<div class="skill-top"><span class="skill-name">Python / scikit-learn</span><span class="skill-pct">95%</span></div>
-<div class="skill-bar"><div class="skill-fill blue" style="width:95%"></div></div>
-</div>
-<div class="skill-item">
-<div class="skill-top"><span class="skill-name">NLP Pipelines</span><span class="skill-pct">83%</span></div>
-<div class="skill-bar"><div class="skill-fill blue" style="width:83%"></div></div>
-</div>
-<div class="skill-item">
-<div class="skill-top"><span class="skill-name">PyTorch</span><span class="skill-pct">78%</span></div>
-<div class="skill-bar"><div class="skill-fill blue" style="width:78%"></div></div>
-</div>
-<div class="skill-item">
-<div class="skill-top"><span class="skill-name">BERT / Transformers</span><span class="skill-pct">75%</span></div>
-<div class="skill-bar"><div class="skill-fill blue" style="width:75%"></div></div>
-</div>
-<div class="skill-item">
-<div class="skill-top"><span class="skill-name">Model Fine-tuning</span><span class="skill-pct">70%</span></div>
-<div class="skill-bar"><div class="skill-fill blue" style="width:70%"></div></div>
-</div>
-</div>
-</div>
-
-<div class="skill-group reveal r-d2">
-<div class="skill-group-title">Backend &amp; MLOps</div>
-<div class="skill-list">
-<div class="skill-item">
-<div class="skill-top"><span class="skill-name">FastAPI / REST APIs</span><span class="skill-pct">92%</span></div>
-<div class="skill-bar"><div class="skill-fill red" style="width:92%"></div></div>
-</div>
-<div class="skill-item">
-<div class="skill-top"><span class="skill-name">GitHub Actions CI/CD</span><span class="skill-pct">85%</span></div>
-<div class="skill-bar"><div class="skill-fill red" style="width:85%"></div></div>
-</div>
-<div class="skill-item">
-<div class="skill-top"><span class="skill-name">Pydantic / Data Validation</span><span class="skill-pct">85%</span></div>
-<div class="skill-bar"><div class="skill-fill red" style="width:85%"></div></div>
-</div>
-<div class="skill-item">
-<div class="skill-top"><span class="skill-name">Docker / Render</span><span class="skill-pct">88%</span></div>
-<div class="skill-bar"><div class="skill-fill red" style="width:88%"></div></div>
-</div>
-<div class="skill-item">
-<div class="skill-top"><span class="skill-name">C# / ASP.NET Core 10</span><span class="skill-pct">72%</span></div>
-<div class="skill-bar"><div class="skill-fill red" style="width:72%"></div></div>
-</div>
-<div class="skill-item">
-<div class="skill-top"><span class="skill-name">pytest / CI Testing</span><span class="skill-pct">82%</span></div>
-<div class="skill-bar"><div class="skill-fill red" style="width:82%"></div></div>
-</div>
-</div>
-</div>
-
-</div>
-</div>
+  <div class="wrap">
+    <p class="eyebrow">Tools</p>
+    <h2>What I build with.</h2>
+    <div class="skills">
+      <div><b>Agentic AI</b>LangGraph (Python and LangGraph.js), LangChain, supervisor and specialist agents, tool use, human-in-the-loop gates, durable checkpointing</div>
+      <div><b>RAG and retrieval</b>Citation enforcement, corrective RAG with critique and re-plan, Qdrant, pgvector, FAISS</div>
+      <div><b>Evaluation and observability</b>Golden sets with refusal traps, RAGAS metrics, CI eval gates, OpenTelemetry, p95 latency and cost per task</div>
+      <div><b>LLM APIs</b>OpenAI, Anthropic Claude, Google Gemini, structured outputs with Pydantic</div>
+      <div><b>Backend</b>Python, FastAPI, PostgreSQL, Redis, SQL, Docker, pytest, TypeScript, C# / ASP.NET Core</div>
+      <div><b>ML and NLP</b>PyTorch, Hugging Face Transformers, DistilBERT and BERT fine-tuning, scikit-learn, TextAttack, Flower</div>
+      <div><b>Cloud and delivery</b>Railway, Neon, Render, Streamlit Cloud, GitHub Actions, Linux; AWS staging and deployment (Deloitte client work)</div>
+      <div><b>AI-native development</b>Claude Code with MCP connectors and Skills, Cursor, GitHub Copilot</div>
+    </div>
+    <h2 style="margin-top:48px;font-size:24px">Education</h2>
+    <ul class="edu" style="margin-top:12px">
+      <li>MSc Artificial Intelligence and Robotics, University of Hertfordshire, 2025 to 2026</li>
+      <li>BEng Electronics and Communication Engineering, East West Institute of Technology, 2014 to 2018</li>
+      <li>Federated AI in Healthcare Systems workshop, St John's College, Cambridge, Aug 2026</li>
+    </ul>
+  </div>
 </section>
 
-<!-- EDUCATION -->
-<section id="education">
-<div class="section-inner">
-<p class="section-label reveal">training_data</p>
-<h2 class="section-title reveal">Academic background.</h2>
-<div class="edu-grid reveal">
-<div class="edu-card">
-<div class="edu-deg">MSc Artificial Intelligence &amp; Robotics</div>
-<div class="edu-school">University of Hertfordshire</div>
-<div class="edu-meta">Sep 2025 - Sep 2026 :: Hatfield, UK</div>
-<div class="edu-mods">Machine Learning :: Neural Networks :: AI Systems Design :: Robotic Control :: Probabilistic AI :: NLP :: 3D Modelling<br><br>Final project: Random Forest vs DistilBERT for phishing email detection, benchmarked against published state-of-the-art results.</div>
-</div>
-<div class="edu-card">
-<div class="edu-deg">BEng Electronics &amp; Communication Engineering</div>
-<div class="edu-school">East West Institute of Technology</div>
-<div class="edu-meta">2014 - 2018 :: Bengaluru, India</div>
-<div class="edu-mods">Signal Processing :: Embedded Systems :: Digital Electronics :: Communication Systems :: VLSI Design</div>
-</div>
-</div>
-</div>
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Hiring for AI engineering, forward deployed or automation work?</h2>
+    <p>I'm available now in London or remote across the UK. The fastest way to judge my work is a 15-minute call where I walk through the evaluation report.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:vishnuks0529@gmail.com?subject=15-minute%20call">vishnuks0529@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/vishnu-kanth-suryanarayan-a68851167">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/vishnu0529">GitHub</a>
+      <a class="btn ghost" href="Vishnu_Suryanarayan_AI_Engineer_CV.pdf" download>CV (PDF)</a>
+    </div>
+  </div>
 </section>
+</main>
 
-<!-- CERTIFICATIONS -->
-<section id="certifications">
-<div class="section-inner">
-<p class="section-label reveal">verified_credentials</p>
-<h2 class="section-title reveal">Certifications.</h2>
-<div class="edu-grid reveal">
-<div class="edu-card">
-<div class="edu-deg">Certificate of Attendance, From Zero to Hero: Federated AI in Healthcare Systems</div>
-<div class="edu-school">St John's College, Cambridge :: hosted by Cambridge Image Analysis (DAMTP, University of Cambridge), PharosAI &amp; Core AI</div>
-<div class="edu-meta">24-25 Aug 2026 :: Cambridge, UK</div>
-<div class="edu-mods">Two-day workshop on federated learning for healthcare AI, built on the Flower (flwr) framework, the same framework used in the <a href="https://github.com/vishnu0529/Federated_Project" target="_blank">Federated Healthcare AI</a> project below.<br><br><a href="https://verified.sertifier.com/en/verify/99023372901934/" target="_blank">↗ Verify credential</a></div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-<div class="section-inner">
-<p class="section-label reveal">connect()</p>
-<div class="contact-wrap reveal">
-<div class="contact-left">
-<h2>Let's build<br>something <span>great.</span></h2>
-<p>Open to AI Engineer, ML Engineer, NLP Engineer, and Applied AI roles. London, remote, or hybrid. Part-time available now, full-time from October 2026.</p>
-<div class="avail-box">
-<p>● AVAILABLE NOW (PART-TIME 20 HRS/WK)<br>FULL-TIME FROM OCT 2026 :: UK GRADUATE VISA</p>
-</div>
-<div class="cv-box">
-<a href="Vishnu_Kanth_AI_Engineer_CV.docx" download>↓ Download CV</a>
-</div>
-</div>
-<div class="contact-links">
-<a href="mailto:vishnuks0529@gmail.com" class="contact-link">
-<span class="contact-icon">✉</span> vishnuks0529@gmail.com
-</a>
-<a href="tel:+447344701151" class="contact-link">
-<span class="contact-icon">☎</span> +44 7344 701151
-</a>
-<a href="https://linkedin.com/in/vishnu-kanth-suryanarayan-a68851167" target="_blank" class="contact-link">
-<span class="contact-icon">in</span> linkedin.com/in/vishnu-kanth-suryanarayan
-</a>
-<a href="https://github.com/vishnu0529" target="_blank" class="contact-link">
-<span class="contact-icon">⌥</span> github.com/vishnu0529
-</a>
-<a href="https://vishnu0529.github.io" class="contact-link">
-<span class="contact-icon">↗</span> vishnu0529.github.io
-</a>
-</div>
-</div>
-</div>
-</section>
-
-<footer>
-<p>© 2026 <a href="https://github.com/vishnu0529">Vishnu Kanth Suryanarayan</a> :: London</p>
-<p><a href="https://github.com/vishnu0529/vishnu0529.github.io">Source on GitHub</a></p>
-</footer>
-
-<script>
-const hamburger = document.getElementById('hamburger');
-const mobileNav = document.getElementById('mobile-nav');
-hamburger.addEventListener('click', () => {
-hamburger.classList.toggle('open');
-mobileNav.classList.toggle('open');
-document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
-});
-function closeMobileNav() {
-hamburger.classList.remove('open');
-mobileNav.classList.remove('open');
-document.body.style.overflow = '';
-}
-
-const revealObs = new IntersectionObserver(entries => {
-entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.08 });
-document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
-</script>
+<footer><div class="wrap">Vishnu Kanth Suryanarayan · London · Figures come from the linked repos and reports; ask and I will show the source for any of them.</div></footer>
 </body>
 </html>
