@@ -10,23 +10,25 @@
 <meta property="og:url" content="https://vishnu0529.github.io">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='black'/><text x='50' y='69' font-size='54' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>V</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <script>
   (function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
 </script>
 <style>
+@font-face{font-family:"Geist";src:url("fonts/Geist-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("fonts/GeistMono-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{
-  --bg:#ffffff; --fg:#000000; --muted:#5e5e5e; --faint:#8a8a8a; --line:#e6e6e6; --surface:#f5f5f5; --raise:#ffffff; --invert-bg:#000; --invert-fg:#fff;
+  --g0:#ffffff; --g50:#fafafa; --g100:#f2f2f2; --g200:#e5e5e5; --g300:#d4d4d4; --g400:#a3a3a3; --g500:#737373; --g600:#525252; --g700:#404040; --g800:#262626; --g900:#171717;
+  --bg:var(--g50); --fg:#000000; --muted:var(--g600); --faint:#666666; --line:var(--g200); --surface:var(--g100); --raise:var(--g0); --invert-bg:#000; --invert-fg:#fff;
+  --tone-1:var(--g100); --tone-1-fg:#000; --tone-2:var(--g800); --tone-2-fg:#fff; --bar:var(--g300); --bar-hi:#000;
   --sans:"Geist",ui-sans-serif,system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
   --r:10px; --r-sm:6px;
   --step-0:clamp(16px,1rem,17px); --step-1:clamp(18px,1.15rem,20px); --step-2:clamp(21px,1.6vw,25px); --step-3:clamp(30px,3vw,40px); --step-4:clamp(40px,4.6vw,60px);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#000000; --fg:#ffffff; --muted:#a3a3a3; --faint:#737373; --line:#262626; --surface:#0f0f0f; --raise:#0a0a0a; --invert-bg:#fff; --invert-fg:#000;
+  --bg:#000000; --fg:#ffffff; --muted:#b3b3b3; --faint:#8c8c8c; --line:#262626; --surface:#171717; --raise:#0a0a0a; --invert-bg:#fff; --invert-fg:#000; --tone-1:#171717; --tone-1-fg:#fff; --tone-2:#d4d4d4; --tone-2-fg:#000; --bar:#404040; --bar-hi:#fff;
 }}
-:root[data-theme="dark"]{--bg:#000000; --fg:#ffffff; --muted:#a3a3a3; --faint:#737373; --line:#262626; --surface:#0f0f0f; --raise:#0a0a0a; --invert-bg:#fff; --invert-fg:#000}
+:root[data-theme="dark"]{--bg:#000000; --fg:#ffffff; --muted:#b3b3b3; --faint:#8c8c8c; --line:#262626; --surface:#171717; --raise:#0a0a0a; --invert-bg:#fff; --invert-fg:#000; --tone-1:#171717; --tone-1-fg:#fff; --tone-2:#d4d4d4; --tone-2-fg:#000; --bar:#404040; --bar-hi:#fff}
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
@@ -105,6 +107,21 @@ section > h2{font-size:var(--step-3);font-weight:700;letter-spacing:-.035em;line
 .cell.hero b{font-size:clamp(56px,6vw,88px)}
 .cell.hero span{color:inherit;opacity:.72;font-size:15.5px}
 .cell.wide{grid-column:span 2}
+.cell.t1{background:var(--tone-1);color:var(--tone-1-fg);border-color:transparent}
+.cell.t2{background:var(--tone-2);color:var(--tone-2-fg);border-color:transparent}
+.cell.t2 span{color:inherit;opacity:.75}
+.runs{margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--raise);padding:20px 20px 16px}
+.runs h3{font-size:15.5px;font-weight:650}
+.runs .note{font-size:14px;color:var(--muted);margin-top:2px}
+.chart{margin-top:18px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end;height:170px;border-bottom:1px solid var(--fg)}
+.bar{position:relative;background:var(--bar);border-radius:4px 4px 0 0;min-height:4px}
+.bar.hi{background:var(--bar-hi)}
+.bar b{position:absolute;top:-22px;left:0;right:0;text-align:center;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.axis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:8px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.35}
+.axis span b{display:block;color:var(--fg);font-weight:600;font-family:var(--mono);font-size:12px}
+.legend{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.rtw{margin-top:18px;padding:14px 16px;border-left:3px solid var(--fg);background:var(--surface);font-size:15px;color:var(--fg);max-width:60ch}
 .src{margin-top:12px;font-size:13.5px;color:var(--muted)}
 
 .filters{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
@@ -231,10 +248,11 @@ footer{margin-top:40px;font-size:13.5px;color:var(--faint)}
   <main id="main">
 
     <section id="about" class="about" aria-labelledby="about-h">
-      <p class="status"><i aria-hidden="true"></i>Available now, London or remote UK. No sponsorship needed.</p>
+      <p class="status"><i aria-hidden="true"></i>Available immediately. London-based; hybrid, on-site or remote across the UK.</p>
       <h2 id="about-h" class="sr">About</h2>
       <p>I spent 15 months as a <strong>Senior Consultant at Deloitte Digital</strong>, delivering enterprise platforms for global clients under SLA, data-governance and audit rules. Then I did an <strong>MSc in Artificial Intelligence and Robotics</strong> at the University of Hertfordshire.</p>
       <p>Now I build agent and RAG systems with the boring parts done first: a <strong>test set with trick questions</strong>, citations on every claim, human approval on anything risky, and a trace for every answer. The result is an assistant that says "I don't know" instead of inventing something. Everything below is <strong>built, tested and in staging</strong>; none of it has paying users yet.</p>
+      <p class="rtw"><strong>Right to work:</strong> Graduate visa applied for, with a decision expected by the end of December 2026. It gives full right to work in the UK for 24 months, with no employer sponsorship needed.</p>
     </section>
 
     <section id="proof" aria-labelledby="proof-h">
@@ -301,19 +319,38 @@ footer{margin-top:40px;font-size:13.5px;color:var(--faint)}
           </dl>
         </div>
 
-        <p class="console-foot">Recorded results from the live run on 5 Oct 2026 (commit 745c7ed). Aldermere Advisory is the synthetic firm in the test documents. <a href="https://github.com/vishnu0529/enterprise-rag-assistant/blob/main/eval/golden_set_results.md">All 50 results</a></p>
+        <p class="console-foot">Recorded results from the live run on 5 October 2026 (commit 745c7ed). Aldermere Advisory is the synthetic firm in the test documents. <a href="https://github.com/vishnu0529/enterprise-rag-assistant/blob/main/eval/golden_set_results.md">All 50 results</a></p>
       </div>
 
       <div class="bento" aria-label="Measured results">
         <div class="cell hero"><b>12/12</b><span>trap questions refused. Across five live runs the traps have never failed.</span></div>
-        <div class="cell"><b>50/50</b><span>golden set, latest run</span></div>
+        <div class="cell t2"><b>50/50</b><span>golden set, latest run</span></div>
         <div class="cell"><b>1.00</b><span>RAGAS faithfulness</span></div>
-        <div class="cell"><b>0.88</b><span>answer relevancy</span></div>
+        <div class="cell t1"><b>0.88</b><span>answer relevancy</span></div>
         <div class="cell"><b>109</b><span>automated tests, CI green</span></div>
-        <div class="cell wide"><b>23.9s</b><span>p95 latency, at about $0.00015 per answer</span></div>
-        <div class="cell wide"><b>92&ndash;100%</b><span>range across five live runs, disclosed in the report</span></div>
+        <div class="cell wide"><b>23.9s</b><span>p95 latency, at about $0.00015 (roughly 0.01p) per answer</span></div>
+        <div class="cell wide t1"><b>92&ndash;100%</b><span>range across five live runs, disclosed in the report</span></div>
       </div>
-      <p class="src">Source: <a href="https://github.com/vishnu0529/enterprise-rag-assistant/blob/main/docs/EVALUATION.md">evaluation report</a> in the public repo.</p>
+      <figure class="runs" aria-labelledby="runs-h">
+        <h3 id="runs-h">Every live run, not just the best one</h3>
+        <p class="note">Pass rate on the 50-question golden set. Traps were refused 12 out of 12 in all five runs. The jump came from a hybrid-retrieval fix between runs 3 and 4.</p>
+        <div class="chart" role="img" aria-label="Pass rate by run: run 1, 94 percent; run 2, 92 percent; run 3, 96 percent; run 4, 100 percent; run 5, 100 percent.">
+          <div class="bar" style="height:94%"><b>94%</b></div>
+          <div class="bar" style="height:92%"><b>92%</b></div>
+          <div class="bar" style="height:96%"><b>96%</b></div>
+          <div class="bar hi" style="height:100%"><b>100%</b></div>
+          <div class="bar hi" style="height:100%"><b>100%</b></div>
+        </div>
+        <div class="axis" aria-hidden="true">
+          <span><b>27b1635</b>1 Oct, p95 31.7s</span>
+          <span><b>27b1635</b>1 Oct, p95 31.0s</span>
+          <span><b>27b1635</b>1 Oct, p95 34.2s</span>
+          <span><b>254edff</b>1 Oct, p95 28.9s</span>
+          <span><b>745c7ed</b>5 Oct, p95 23.9s</span>
+        </div>
+        <p class="legend"><span><i style="background:var(--bar)"></i>Before the retrieval fix</span><span><i style="background:var(--bar-hi)"></i>After the fix</span></p>
+      </figure>
+      <p class="src">Source: <a href="https://github.com/vishnu0529/enterprise-rag-assistant/blob/main/docs/EVALUATION.md">evaluation report</a> and <a href="https://github.com/vishnu0529/enterprise-rag-assistant/blob/main/eval/metrics_history.jsonl">run history</a> in the public repo.</p>
     </section>
 
     <section id="work" aria-labelledby="work-h">
@@ -482,13 +519,13 @@ footer{margin-top:40px;font-size:13.5px;color:var(--faint)}
       <h2 id="contact-h">Contact</h2>
       <div class="contact-card">
         <h3>Hiring for AI engineering or forward deployed work?</h3>
-        <p>The quickest way to judge my work is a 15-minute call where I walk you through the evaluation report.</p>
+        <p>The quickest way to judge my work is a 15-minute call where I walk you through the evaluation report. No notice period; references available on request.</p>
         <div class="row">
           <a class="btn fill" href="mailto:vishnuks0529@gmail.com?subject=15-minute%20call">Email vishnuks0529@gmail.com</a>
           <a class="btn line" href="Vishnu_Suryanarayan_AI_Engineer_CV.pdf" download>Download CV</a>
         </div>
       </div>
-      <footer>Figures come from the linked repos and reports. Ask and I'll show the source for any of them.</footer>
+      <footer>Figures come from the linked repos and reports; ask and I'll show the source for any of them. This site sets no cookies and loads nothing from third parties. Built to WCAG 2.2 AA. Last updated 4 December 2026.</footer>
     </section>
   </main>
 </div>
