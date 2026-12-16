@@ -370,13 +370,13 @@ footer{margin-top:40px;font-size:13.5px;color:var(--faint)}
           <div class="top"><span class="dom">Professional services and bids</span><span class="state">staging</span></div>
           <h3>Proposal Response Assistant</h3>
           <p class="x">Reduces the risk of unapproved commitments in tender responses. It drafts only from a firm's approved documents, cites every claim, routes priced answers for sign-off and escalates anything it cannot support.</p>
-          <div class="facts"><span class="fact"><b>50/50</b> golden set</span><span class="fact"><b>12/12</b> traps refused</span><span class="fact">faithfulness <b>1.00</b></span><span class="fact"><b>109</b> tests</span></div>
+          <div class="facts"><span class="fact"><b>50/50</b> golden set</span><span class="fact"><b>12/12</b> traps refused</span><span class="fact">faithfulness <b>1.00</b></span><span class="fact"><b>109</b> tests</span><span class="fact">MCP server</span></div>
           <details>
             <summary><span class="pm" aria-hidden="true">+</span>Outcome, evidence, decisions</summary>
             <div class="xyz">
               <div><h4>Outcome</h4><p>An assistant that refuses rather than invents a price or a promise, and can be traced to the code behind each answer.</p></div>
-              <div><h4>Evidence</h4><ul><li>50/50, 12/12 traps</li><li>Relevancy 0.88</li><li>p95 23.9s, ~$0.00015/answer</li><li>Kill-and-resume across 2 processes</li></ul></div>
-              <div><h4>Decisions</h4><ul><li>Wrote the 50 questions before tuning</li><li>Two LangGraph agents: Retrieval Strategist and Drafting Agent</li><li>Citation per claim; retry once, then escalate</li><li>interrupt() gate on priced answers</li></ul></div>
+              <div><h4>Evidence</h4><ul><li>50/50, 12/12 traps</li><li>Relevancy 0.88</li><li>p95 23.9s, ~$0.00015/answer</li><li>Kill-and-resume across 2 processes</li><li>MCP server: 3 tools, 71 tests, CI green</li></ul></div>
+              <div><h4>Decisions</h4><ul><li>Wrote the 50 questions before tuning</li><li>Two LangGraph agents: Retrieval Strategist and Drafting Agent</li><li>Citation per claim; retry once, then escalate</li><li>interrupt() gate on priced answers</li><li>Exposed search, citation check and full answer as MCP tools</li></ul></div>
             </div>
             <table class="std">
               <tr><th>Result</th><th>Public standard</th><th>Protects</th></tr>
@@ -386,19 +386,19 @@ footer{margin-top:40px;font-size:13.5px;color:var(--faint)}
             </table>
             <p class="honest"><b>Status:</b> staging, not yet used by a real bid team. CI checks the committed golden-set result on every change; the live model run is triggered by hand.</p>
           </details>
-          <p class="links"><a href="https://github.com/vishnu0529/enterprise-rag-assistant">Code</a><a href="https://github.com/vishnu0529/rfp-agent-ts">TypeScript version</a><a href="https://github.com/vishnu0529/enterprise-rag-assistant/blob/main/sample_docs/video_demo/p2g_walkthrough_FINAL.mp4">Walkthrough video</a></p>
+          <p class="links"><a href="https://github.com/vishnu0529/enterprise-rag-assistant">Code</a><a href="https://github.com/vishnu0529/enterprise-rag-assistant/blob/main/docs/MCP.md">MCP server</a><a href="https://github.com/vishnu0529/rfp-agent-ts">TypeScript version</a><a href="https://github.com/vishnu0529/enterprise-rag-assistant/blob/main/sample_docs/video_demo/p2g_walkthrough_FINAL.mp4">Walkthrough video</a></p>
         </li>
 
         <li class="proj" data-d="sme">
           <div class="top"><span class="dom">SME operations and recruitment</span><span class="state">staging</span></div>
           <h3>AI Business Automation Hub</h3>
           <p class="x">Automates routine sales, support, research and marketing work for small firms through a supervisor agent and four specialist agents with shared memory. Now being packaged as a fixed-price enquiry assistant for London recruitment agencies.</p>
-          <div class="facts"><span class="fact"><b>307</b> tests</span><span class="fact"><b>4</b> hardening sprints</span><span class="fact">Railway, Neon, Redis</span></div>
+          <div class="facts"><span class="fact"><b>484</b> tests</span><span class="fact"><b>4</b> hardening sprints</span><span class="fact">Railway, Neon, Redis</span></div>
           <details>
             <summary><span class="pm" aria-hidden="true">+</span>Outcome, evidence, decisions</summary>
             <div class="xyz">
               <div><h4>Outcome</h4><p>Agent state that survives restarts and scale-out, so a long task isn't lost halfway.</p></div>
-              <div><h4>Evidence</h4><ul><li>307 tests passing</li><li>Security, reliability, scalability and LLM-cost sprints</li><li>Checked against an independent code review</li></ul></div>
+              <div><h4>Evidence</h4><ul><li>484 backend tests, CI green</li><li>Security, reliability, scalability and LLM-cost sprints</li><li>Checked against an independent code review</li></ul></div>
               <div><h4>Decisions</h4><ul><li>Found process-local checkpointing broke across replicas</li><li>Moved state to Postgres-backed checkpoints keyed per engagement</li></ul></div>
             </div>
           </details>
@@ -464,7 +464,7 @@ footer{margin-top:40px;font-size:13.5px;color:var(--faint)}
         <li><div><h3>Build the smallest agent that passes</h3><p>Add agents or tools only when a failing test needs them.</p></div></li>
         <li><div><h3>Add the guardrails</h3><p>Citations, approval on risky actions, tracing per step, cost per task, one-command rollback.</p></div></li>
       </ol>
-      <p class="dont"><b>Scope of claims:</b> no system here has yet been deployed with paying clients. I have studied, but not shipped, AutoGen and CrewAI, and I have not yet built an MCP server; I use MCP-connected tooling daily through Claude Code. Each will appear here only once it is built and tested.</p>
+      <p class="dont"><b>Scope of claims:</b> no system here has yet been deployed with paying clients. I have studied, but not shipped, AutoGen and CrewAI. They will appear here only once they are built and tested.</p>
     </section>
 
     <section id="experience" aria-labelledby="exp-h">
